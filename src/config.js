@@ -20,7 +20,7 @@ export const CONFIG = {
   websiteUrl: "https://www.vibhastone.com/",
 
   // --- Visuals ---
-  logoUrl: "/logos/WhatsApp%20Image%202026-11-18%20at%208.42.23%20PM.jpeg",
+  logoUrl: "/logos/Untitled%20design%20(5).png",
   avatarInitials: "VSS",
   accentColor: "#BF281A", // thread red — brand accent
   glowColor: "rgba(191, 40, 26, 0.4)",

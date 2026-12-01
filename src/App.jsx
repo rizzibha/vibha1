@@ -20,6 +20,9 @@ export default function App() {
     whatsappMessage
   )}`;
 
+  // Review generator URL
+  const reviewGeneratorUrl = "/review-generator/";
+
   return (
     <div className="page">
       <main className="profile-shell">
@@ -38,15 +41,21 @@ export default function App() {
               <p className="section-kicker">THE QUICK WAY IN</p>
               <h2 id="links-heading">Get connected<span>.</span></h2>
             </div>
-            <span className="link-count">04 / 04</span>
+            <span className="link-count">05 / 05</span>
           </div>
 
           <div className="link-list">
             <Card
+              href={reviewGeneratorUrl}
+              brand="google"
+              title="Smart Review"
+              subtitle="Generate a personalised review in seconds"
+            />
+            <Card
               href={googleReviewUrl}
               brand="google"
-              title="Leave a Google review"
-              subtitle="Tell us what you think"
+              title="Write a Google Review"
+              subtitle="Share your experience directly on Google"
             />
             <Card
               href={instagramUrl}

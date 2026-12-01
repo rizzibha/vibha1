@@ -39,6 +39,16 @@ export function WebsiteLogo({ className = "website-icon", fill = "currentColor" 
   );
 }
 
+// Review Logo (Star/Review)
+export function ReviewLogo({ className = "review-icon", fill = "currentColor" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke={fill} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+    </svg>
+  );
+}
+
 // Card Component - using the actual CSS classes from index.css
 export function Card({ href, brand, title, subtitle }) {
   const logos = {
@@ -46,6 +56,7 @@ export function Card({ href, brand, title, subtitle }) {
     whatsapp: <WhatsAppLogo />,
     instagram: <InstagramLogo />,
     website: <WebsiteLogo />,
+    review: <ReviewLogo />,
   };
 
   const brandClassMap = {
@@ -53,16 +64,22 @@ export function Card({ href, brand, title, subtitle }) {
     whatsapp: "link-card-whatsapp",
     instagram: "link-card-instagram",
     website: "link-card-website",
+    review: "link-card-review",
   };
 
   const Logo = logos[brand] ? logos[brand] : null;
   const brandClass = brandClassMap[brand] || "";
 
+  // For review card, don't open in new tab - it's our own page
+  const isReviewCard = brand === "review";
+  const target = isReviewCard ? "_self" : "_blank";
+  const rel = isReviewCard ? "" : "noopener noreferrer";
+
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={target}
+      rel={rel}
       className={`link-card ${brandClass}`}
       aria-label={title}
     >
